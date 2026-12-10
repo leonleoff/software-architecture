@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ltablex} % long tables may continue on the next page
+\keepXColumns
+\usepackage{booktabs}
+\usepackage{float} % [H]: a figure stays where it is in the text
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\todo}[1]{\textcolor{gray}{[#1]}}
+
+\newcommand{\projecttitle}{Dance Teacher}
+\newcommand{\teamname}{Vienna}
+\newcommand{\teammembers}{Aylina Ashkenov, Leon Layer, Stevan Paunovic, Nils Kwiatkowski, Sohan Amarapilli, Tobias Kostorz}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{\projecttitle{} -- Software Requirements Specification}}\\[0.4em]
+  {\large Software Architecture Lab, WS 2026/27 -- Sheet 2}\\[0.3em]
+  Team \teamname\ \textbullet\ \teammembers
+\end{center}
+
+\tableofcontents
+
+% Outline after IEEE Std 830-1998. Each section names the task of Sheet 2 and
+% the file in this folder that holds the same content.
+
+\section{Introduction}
+
+\subsection{Purpose}
+\todo{Task 11: what this document specifies and who reads it.}
+
+\subsection{Scope}
+\todo{Task 11: the system, what it does and what it does not do (see the PIBA).}
+
+\subsection{Definitions}
+\todo{Task 4: glossary, see \texttt{models/domain-model.md}.}
+
+\subsection{References}
+\begin{itemize}
+  \item IEEE Std 830-1998, Recommended Practice for Software Requirements Specifications.
+  \item ISO/IEC 25010, Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model.
+  \item Team Vienna: Dance Teacher -- PIBA, Software Architecture Lab, WS 2026/27.
+\end{itemize}
+
+\subsection{Overview}
+\todo{Task 11: how this document is organised.}
+
+\section{Overall Description}
+
+\subsection{Product Perspective}
+\todo{Task 11: the system in its context.}
+
+\subsection{Stakeholders}
+\label{sec:stakeholders}
+
+Same content as the stakeholder table and matrix in the folder
+\texttt{stakeholders/}.
+
+\subsubsection{Stakeholder Table}
+
+\begin{tabularx}{\textwidth}{@{}l P{2.3cm} L L P{1.8cm}@{}}
+  \toprule
+  \textbf{ID} & \textbf{Stakeholder} & \textbf{Description} & \textbf{Main concerns} & \textbf{Conflicts with} \\
+  \midrule
+  SH1 & Developer team
+    & Team Vienna, six students who build the system and own its requirements
+      (there is no customer).
+    & A working prototype by January; ready-made components instead of
+      training models; a readable, testable architecture; a fair split of work.
+    & SH2, SH3, SH4, SH5 \\
+  SH2 & Dance creator
+    & Person who records and uploads the reference dance, e.g.\ a dance
+      teacher, a friend or the learner.
+    & The dance is captured correctly; simple upload of phone videos; no
+      special equipment; the video is not shared or published.
+    & SH1, SH3 \\
+  SH3 & Learner
+    & Hobby dancer who practises a routine alone and wants to know what to
+      improve.
+    & Clear feedback shortly after dancing (which body part, when); fair
+      scoring that ignores tracking errors and small timing differences;
+      practice at lower speeds; easy setup; own recordings stay private.
+    & SH1, SH2, SH4, SH5 \\
+  SH4 & Dance teacher (validator/tester)
+    & Dance expert who tests the system and checks whether its feedback is
+      correct.
+    & No wrong technique is taught; tolerances fit the dance style; feedback
+      is understandable for students; the system supports teaching and does
+      not replace it.
+    & SH1, SH3, SH5 \\
+  SH5 & Supervisor
+    & SQA group, University of Stuttgart; sets the deliverables and grades the
+      project.
+    & Methodical requirements engineering and architecture (IEEE 830/Volere,
+      ISO/IEC 25010, traceability); complete deliverables on time; justified
+      decisions; responsible AI use.
+    & SH1, SH3, SH4 \\
+  \bottomrule
+\end{tabularx}
+
+\subsubsection{Importance, Influence and Priority}
+
+Both are rated from 1 (low) to 5 (high).
+\textbf{Importance:} how much the success of the system depends on meeting the
+stakeholder's concerns.
+\textbf{Influence:} how much the stakeholder can change the requirements,
+scope or decisions of the project.
+The priority follows the sum of both; on a tie, importance decides.
+Figure~\ref{fig:matrix} shows the same values.
+
+\begin{center}
+\begin{tabular}{@{}llccccl@{}}
+  \toprule
+  \textbf{Priority} & \textbf{Stakeholder} & \textbf{ID} & \textbf{Importance} & \textbf{Influence} & \textbf{Sum} & \textbf{Quadrant} \\
+  \midrule
+  1 & Learner        & SH3 & 4.4 & 2.5 & 6.9 & Keep involved \\
+  2 & Developer team & SH1 & 1.9 & 4.9 & 6.8 & Keep satisfied \\
+  3 & Supervisor     & SH5 & 3.4 & 3.3 & 6.7 & Manage closely \\
+  4 & Dance teacher  & SH4 & 2.6 & 3.4 & 6.0 & Keep satisfied \\
+  5 & Dance creator  & SH2 & 2.1 & 1.8 & 3.9 & Monitor \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \input{stakeholders/stakeholder-matrix-figure}
+  \caption{Stakeholder matrix: importance and influence of each stakeholder.}
+  \label{fig:matrix}
+\end{figure}
+
+\subsubsection{Potential Conflicts}
+
+\begin{tabularx}{\textwidth}{@{}P{1.9cm} L L@{}}
+  \toprule
+  \textbf{Between} & \textbf{Conflict} & \textbf{How we handle it} \\
+  \midrule
+  SH3 -- SH4
+    & The learner wants simple, motivating feedback; the dance teacher wants
+      correct and detailed feedback.
+    & One score and a few clear hints; details (body parts, worst stretches)
+      on request. The dance teacher checks the tolerances. \\
+  SH3 -- SH1
+    & The learner wants many features and high accuracy; the developer team
+      has limited time.
+    & Features are prioritised with the goal model; full technique
+      assessment is out of scope. \\
+  SH4 -- SH1
+    & The dance teacher expects a judgement of technique; pose tracking can
+      only measure the direction of body parts and the timing.
+    & The system compares with the reference dance only, and its limits are
+      stated clearly. \\
+  SH2 -- SH1
+    & Precise results need fixed cameras, several angles and good light,
+      which means more effort for the dance creator.
+    & One phone is enough for a 2D comparison; more cameras are optional
+      and give 3D. \\
+  SH2 -- SH3
+    & The dance creator wants control over the video; the learner may want
+      to keep or share it.
+    & Videos stay on the learner's laptop; there is no sharing feature. \\
+  SH5 -- SH1
+    & Documentation and process take time the developer team would rather
+      spend on building.
+    & Documentation is planned as part of every milestone. \\
+  SH5 -- SH3, SH4
+    & Personal data must not be sent to AI tools, but validating with real
+      learners and dance teachers creates such data (videos, interview
+      notes).
+    & Videos and interview notes stay local; only anonymised summaries are
+      used with AI tools. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Requirements Sources}
+\todo{Task 3, see \texttt{sources/requirements-sources.md}.}
+
+\subsection{Domain Model}
+\todo{Task 4, see \texttt{models/domain-model.md}.}
+
+\subsection{Goal Model}
+\todo{Task 5, see \texttt{models/goal-model.md}.}
+
+\subsection{Use Cases}
+\todo{Task 6, see \texttt{models/use-case-diagram.md} and \texttt{use-cases/}.}
+
+\subsection{Constraints, Assumptions and Dependencies}
+\todo{Task 11.}
+
+\section{Specific Requirements}
+
+\subsection{Functional Requirements}
+\todo{Task 7, see \texttt{requirements/functional.md}.}
+
+\subsection{Non-Functional Requirements}
+\todo{Task 8, see \texttt{requirements/non-functional.md}.}
+
+\section{Verification and Validation}
+\todo{Task 9, see \texttt{validation/verification-validation-report.md}.}
+
+\section{Traceability}
+\todo{Task 10, see \texttt{traceability/traceability-matrix.md}.}
+
+\section*{AI Usage Statement}
+\todo{See \texttt{ai-usage/ai-usage-statement.md}.}
+
+\end{document}

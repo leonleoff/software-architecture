@@ -1,0 +1,26 @@
+% The stakeholder matrix, used by stakeholder-matrix.tex and by the
+% requirements specification. Values: see stakeholder-table.md.
+\begin{tikzpicture}[scale=2]
+  % The four quadrants; the lines at 3 split low from high.
+  \draw (1,1) rectangle (5,5);
+  \draw[dashed] (3,1) -- (3,5);
+  \draw[dashed] (1,3) -- (5,3);
+  \foreach \v in {1,...,5} {
+    \node[below] at (\v,1) {\small \v};
+    \node[left] at (1,\v) {\small \v};
+  }
+  \node at (3,0.45) {Influence};
+  \node[rotate=90] at (0.45,3) {Importance};
+
+  \node[gray] at (2,4.8) {\small Keep involved};
+  \node[gray] at (4,4.8) {\small Manage closely};
+  \node[gray] at (2,1.2) {\small Monitor};
+  \node[gray] at (4,1.2) {\small Keep satisfied};
+
+  % Stakeholders at (influence, importance)
+  \fill (4.9,1.9) circle (1.5pt) node[left]        {\footnotesize SH1 Developer team};
+  \fill (1.8,2.1) circle (1.5pt) node[above]       {\footnotesize SH2 Dance creator};
+  \fill (2.5,4.4) circle (1.5pt) node[left]        {\footnotesize SH3 Learner};
+  \fill (3.4,2.6) circle (1.5pt) node[below right] {\footnotesize SH4 Dance teacher};
+  \fill (3.3,3.4) circle (1.5pt) node[right]       {\footnotesize SH5 Supervisor};
+\end{tikzpicture}

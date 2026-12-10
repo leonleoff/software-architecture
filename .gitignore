@@ -2,6 +2,11 @@
 build/
 dist/
 
+# PDFs that build.sh puts into the deliverable folder (built from the .tex
+# next to them; exported diagrams and models are committed as usual)
+exercise-2/requirements/requirements-specification.pdf
+exercise-2/requirements/stakeholders/stakeholder-matrix.pdf
+
 # LaTeX aux files, in case something compiles next to the .tex
 *.aux
 *.bbl
